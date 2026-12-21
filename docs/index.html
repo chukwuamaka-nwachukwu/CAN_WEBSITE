@@ -1,320 +1,1593 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Chukwuamaka Nwachukwu | Aspiring Full Stack Developer and Artistic Cartoonist</title>
-  <meta name="description" content="I am an aspiring full stack developer and artistic cartoonist who enjoys transforming ideas into meaningful digital experiences through code, art, and creativity.">
+
+  <title>Chukwuamaka Nwachukwu | Full Stack Developer & Creative Technologist</title>
+
+  <meta name="description" content="Explore the portfolio of Chukwuamaka Nwachukwu, an aspiring full stack developer, creative technologist, robotics enthusiast and artistic cartoonist. Discover projects, technical skills and professional services from CANLight Codes.">
+
   <meta name="theme-color" content="#050b1f">
   <meta name="color-scheme" content="dark light">
 
-  <link rel="icon" href="./images/china2.png" sizes="any">
-  <link rel="icon" type="image/png" href="./images/china2.png" sizes="500x500">
+  <link rel="icon" type="image/png" href="./images/china2.png">
 
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  >
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Preload Important Images -->
   <link rel="preload" as="image" href="./images/CANLight_Logo_2.png">
   <link rel="preload" as="image" href="./images/china2.png">
+  <link rel="preload" as="image" href="./images/sass.svg">
+
+  <!-- Prevent Theme Flash -->
   <script>
-    document.documentElement.classList.add('js');
-    try { var t = localStorage.getItem('cl-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    document.documentElement.classList.add("js");
+
+    try {
+      const theme = localStorage.getItem("cl-theme");
+
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.setAttribute("data-theme", theme);
+      }
+    } catch (error) {
+      console.warn("Theme preference unavailable.");
+    }
   </script>
 </head>
+
 <body>
+
+  <!-- ACCESSIBILITY -->
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- INTRO -->
+  <!-- =========================================
+       INTRO LOADER
+  ========================================== -->
+
   <div class="loader" id="loader" aria-hidden="true">
-    <i class="curtain top"></i><i class="curtain bottom"></i>
+
+    <i class="curtain top"></i>
+    <i class="curtain bottom"></i>
+
     <div class="loader-in">
-      <img src="./images/CANLight_Logo_2.png" alt="" width="84" height="84">
+
+      <img
+        src="./images/CANLight_Logo_2.png"
+        alt=""
+        width="84"
+        height="84"
+      >
+
       <p>Chukwuamaka Nwachukwu</p>
-      <span class="bar"><i id="load-bar"></i></span>
+
+      <span class="bar">
+        <i id="load-bar"></i>
+      </span>
+
       <span class="pct" id="load-pct">0%</span>
+
     </div>
+
   </div>
 
-  <!-- MOBILE TOP PROGRESS + TOOLS -->
+  <!-- =========================================
+       MOBILE PROGRESS & TOOLBAR
+  ========================================== -->
+
   <div class="top-prog" id="top-prog" aria-hidden="true"></div>
+
   <div class="tools">
-    <button class="tool" id="open-pal" type="button" aria-label="Open quick search" aria-haspopup="dialog"><i class="fas fa-magnifying-glass"></i><span class="tool-txt">Search</span><kbd>Ctrl K</kbd></button>
-    <button class="tool tool-icon" id="theme-btn" type="button" aria-label="Switch to light theme"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+
+    <button
+      class="tool"
+      id="open-pal"
+      type="button"
+      aria-label="Open quick search"
+      aria-haspopup="dialog"
+    >
+      <i class="fas fa-magnifying-glass"></i>
+      <span class="tool-txt">Search</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+
+    <button
+      class="tool tool-icon"
+      id="theme-btn"
+      type="button"
+      aria-label="Switch theme"
+    >
+      <i class="fas fa-moon"></i>
+      <i class="fas fa-sun"></i>
+    </button>
+
   </div>
 
-  <!-- BACKGROUND + CURSOR -->
-  <div class="bp" aria-hidden="true"><span class="bp-grid" id="bp-grid"></span><span class="blob b1"></span><span class="blob b2"></span></div>
+  <!-- =========================================
+       BACKGROUND EFFECTS
+  ========================================== -->
+
+  <div class="bp" aria-hidden="true">
+
+    <span class="bp-grid" id="bp-grid"></span>
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+
+  </div>
+
   <div class="glow" id="glow" aria-hidden="true"></div>
   <div class="cursor" id="cursor" aria-hidden="true"></div>
 
-  <!-- SIDE DOCK -->
+  <!-- =========================================
+       SIDE NAVIGATION
+  ========================================== -->
+
   <aside class="rail" id="rail">
-    <a class="rail-logo" href="#home" aria-label="Chukwuamaka Nwachukwu, back to top">
-      <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="trk" cx="26" cy="26" r="23"/><circle class="bar" id="ring-prog" cx="26" cy="26" r="23"/></svg>
-      <img src="./images/CANLight_Logo_2.png" alt="" width="30" height="30">
+
+    <a
+      class="rail-logo"
+      href="#home"
+      aria-label="CANLight Codes — Back to home"
+    >
+
+      <svg viewBox="0 0 52 52" aria-hidden="true">
+        <circle class="trk" cx="26" cy="26" r="23"/>
+        <circle class="bar" id="ring-prog" cx="26" cy="26" r="23"/>
+      </svg>
+
+      <img
+        src="./images/CANLight_Logo_2.png"
+        alt=""
+        width="30"
+        height="30"
+      >
+
     </a>
-    <nav class="rail-nav" id="rail-nav" aria-label="Main">
+
+    <nav class="rail-nav" id="rail-nav" aria-label="Main navigation">
+
       <i class="rail-ind" id="rail-ind" aria-hidden="true"></i>
-      <a href="#home" data-tip="Home"><i class="fas fa-house"></i><span>Home</span></a>
-      <a href="#about" data-tip="About"><i class="fas fa-user"></i><span>About</span></a>
-      <a href="#projects" data-tip="Projects"><i class="fas fa-layer-group"></i><span>Projects</span></a>
-      <a href="#skills" data-tip="Skills"><i class="fas fa-atom"></i><span>Skills</span></a>
-      <a href="#contacts" data-tip="Contact"><i class="fas fa-envelope"></i><span>Contact</span></a>
+
+      <a href="#home" data-tip="Home">
+        <i class="fas fa-house"></i>
+        <span>Home</span>
+      </a>
+
+      <a href="#about" data-tip="About">
+        <i class="fas fa-user"></i>
+        <span>About</span>
+      </a>
+
+      <a href="#projects" data-tip="Projects">
+        <i class="fas fa-layer-group"></i>
+        <span>Projects</span>
+      </a>
+
+      <a href="#skills" data-tip="Skills">
+        <i class="fas fa-atom"></i>
+        <span>Skills</span>
+      </a>
+
+      <a href="#services" data-tip="Services">
+        <i class="fas fa-briefcase"></i>
+        <span>Services</span>
+      </a>
+
+      <a href="#contacts" data-tip="Contact">
+        <i class="fas fa-envelope"></i>
+        <span>Contact</span>
+      </a>
+
     </nav>
-    <a class="rail-cta" href="#contacts" data-tip="Let’s talk" aria-label="Let’s talk" data-magnet><i class="fas fa-paper-plane"></i></a>
+
+    <a
+      class="rail-cta"
+      href="#contacts"
+      data-tip="Let's talk"
+      aria-label="Let's talk"
+      data-magnet
+    >
+      <i class="fas fa-paper-plane"></i>
+    </a>
+
   </aside>
 
   <main id="main">
 
-    <!-- HERO -->
+    <!-- =========================================
+         HERO SECTION
+    ========================================== -->
+
     <section id="home" class="hero">
+
       <div class="wrap hero-grid">
+
         <div class="hero-text">
-          <p class="hello rise" style="--i:0"><span class="wave" aria-hidden="true">👋</span> Hi there!</p>
+
+          <p class="hello rise" style="--i:0">
+            <span class="wave" aria-hidden="true">👋</span>
+            Hi there!
+          </p>
+
           <h1 class="name" aria-label="Chukwuamaka Nwachukwu">
+
             <span class="line" data-chars>Chukwuamaka</span>
             <span class="line" data-chars>Nwachukwu</span>
+
           </h1>
-          <p class="role rise" style="--i:3" aria-hidden="true">An <span id="type-effect"></span><span class="caret"></span></p>
-          <p class="sr-only">An aspiring full stack developer and artistic cartoonist.</p>
-          <p class="hero-sub rise" style="--i:4">Building meaningful digital experiences through code, robotics, and creativity.</p>
+
+          <p class="role rise" style="--i:3" aria-hidden="true">
+            An <span id="type-effect"></span><span class="caret"></span>
+          </p>
+
+          <p class="sr-only">
+            An aspiring full stack developer and artistic cartoonist.
+          </p>
+
+          <p class="hero-sub rise" style="--i:4">
+            Building meaningful digital experiences through code,
+            robotics, and creativity.
+          </p>
+
           <div class="cta-row rise" style="--i:5">
-            <a href="#projects" class="btn btn-primary" data-magnet><i class="fas fa-folder-open"></i> View my projects</a>
-            <a href="#contacts" class="btn btn-ghost" data-magnet><i class="fas fa-envelope"></i> Contact me</a>
+
+            <a href="#projects" class="btn btn-primary" data-magnet>
+              <i class="fas fa-folder-open"></i>
+              View my projects
+            </a>
+
+            <a href="#contacts" class="btn btn-ghost" data-magnet>
+              <i class="fas fa-envelope"></i>
+              Contact me
+            </a>
+
           </div>
+
         </div>
+
+        <!-- HERO SKILLS PORTAL -->
 
         <div class="portal rise" id="portal" style="--i:2">
+
           <svg class="ring-text" viewBox="0 0 520 520" aria-hidden="true">
-            <defs><path id="rt" d="M260,260 m-228,0 a228,228 0 1,1 456,0 a228,228 0 1,1 -456,0"/></defs>
-            <text><textPath href="#rt" textLength="1420" lengthAdjust="spacing">Full stack developer · Robotics · Cartoonist · Aspiring author · Music lover · </textPath></text>
+
+            <defs>
+              <path
+                id="rt"
+                d="M260,260 m-228,0 a228,228 0 1,1 456,0 a228,228 0 1,1 -456,0"
+              />
+            </defs>
+
+            <text>
+              <textPath
+                href="#rt"
+                textLength="1420"
+                lengthAdjust="spacing"
+              >
+                Full stack developer · Robotics · Cartoonist · Aspiring author · Music lover ·
+              </textPath>
+            </text>
+
           </svg>
-          <div class="frame" id="frame" data-mode="icons"><div class="frame-in" id="skills-carousel"></div></div>
-          <span class="note n1"><i class="fas fa-code"></i> Full stack</span>
-          <span class="note n2"><i class="fas fa-microchip"></i> Robotics</span>
-          <span class="note n3"><i class="fas fa-paint-brush"></i> Cartoonist</span>
+
+          <div class="frame" id="frame" data-mode="icons">
+            <div class="frame-in" id="skills-carousel"></div>
+          </div>
+
+          <span class="note n1">
+            <i class="fas fa-code"></i> Full stack
+          </span>
+
+          <span class="note n2">
+            <i class="fas fa-microchip"></i> Robotics
+          </span>
+
+          <span class="note n3">
+            <i class="fas fa-paint-brush"></i> Cartoonist
+          </span>
+
         </div>
+
       </div>
+
       <span class="scroll-cue" aria-hidden="true"></span>
+
     </section>
 
-    <!-- STRIP -->
+    <!-- =========================================
+         MOVING TEXT STRIP
+    ========================================== -->
+
     <div class="strip" id="strip" aria-hidden="true">
+
       <div class="strip-in">
-        <div><span>Full stack developer</span><b></b><span>Robotics</span><b></b><span>Cartoonist</span><b></b><span>Aspiring author</span><b></b><span>Music lover</span><b></b></div>
-        <div><span>Full stack developer</span><b></b><span>Robotics</span><b></b><span>Cartoonist</span><b></b><span>Aspiring author</span><b></b><span>Music lover</span><b></b></div>
+
+        <div>
+          <span>Full stack developer</span><b></b>
+          <span>Robotics</span><b></b>
+          <span>Cartoonist</span><b></b>
+          <span>Aspiring author</span><b></b>
+          <span>Music lover</span><b></b>
+        </div>
+
+        <div>
+          <span>Full stack developer</span><b></b>
+          <span>Robotics</span><b></b>
+          <span>Cartoonist</span><b></b>
+          <span>Aspiring author</span><b></b>
+          <span>Music lover</span><b></b>
+        </div>
+
       </div>
+
     </div>
 
-    <!-- ABOUT -->
+    <!-- =========================================
+         ABOUT SECTION
+    ========================================== -->
+
     <section id="about" class="section">
+
       <div class="wrap about-grid">
+
         <div class="about-media" data-reveal="clip">
-          <div class="arch"><img src="./images/china2.png" alt="Portrait of Chukwuamaka"></div>
+
+          <div class="arch">
+
+            <img
+              src="./images/china2.png"
+              alt="Portrait of Chukwuamaka Nwachukwu"
+              loading="lazy"
+            >
+
+          </div>
+
         </div>
 
         <div class="about-copy">
+
           <div class="sec-head">
+
             <h2 data-split>About me</h2>
-            <p data-reveal="up" style="--d:.15s">Passionate about art, robotics, and code.</p>
+
+            <p data-reveal="up" style="--d:.15s">
+              Passionate about art, robotics, and code.
+            </p>
+
           </div>
+
           <p class="lead" data-reveal="up" style="--d:.1s">
-            I am a passionate developer and aspiring robotics engineer who enjoys transforming ideas into meaningful digital experiences through code, art, and innovation.
+
+            I am a passionate developer and aspiring robotics engineer
+            who enjoys transforming ideas into meaningful digital
+            experiences through code, art, and innovation.
+
           </p>
 
           <ul class="chips" data-reveal="up" style="--d:.18s">
-            <li><i class="fas fa-graduation-cap"></i> Undergraduate</li>
-            <li><i class="fas fa-code"></i> Early Coder</li>
-            <li><i class="fas fa-robot"></i> Robotics Enthusiast</li>
-            <li><i class="fas fa-paint-brush"></i> Artist</li>
-            <li><i class="fas fa-music"></i> Music Lover</li>
-            <li><i class="fas fa-pen"></i> Aspiring Author</li>
+
+            <li>
+              <i class="fas fa-graduation-cap"></i>
+              Undergraduate
+            </li>
+
+            <li>
+              <i class="fas fa-code"></i>
+              Developer
+            </li>
+
+            <li>
+              <i class="fas fa-robot"></i>
+              Robotics Enthusiast
+            </li>
+
+            <li>
+              <i class="fas fa-paint-brush"></i>
+              Artist
+            </li>
+
+            <li>
+              <i class="fas fa-music"></i>
+              Music Lover
+            </li>
+
+            <li>
+              <i class="fas fa-pen"></i>
+              Aspiring Author
+            </li>
+
           </ul>
 
           <div class="ruler" data-reveal="up" style="--d:.26s">
-            <div><b data-count="3">3+</b><span>Years learning</span></div>
-            <a href="#projects"><b data-count="12">12+</b><span>Projects done</span></a>
-            <a href="#skills"><b data-count="8">8+</b><span>Skills acquired</span></a>
+
+            <div>
+              <b data-count="3">3+</b>
+              <span>Years learning</span>
+            </div>
+
+            <a href="#projects">
+              <b data-count="12">12+</b>
+              <span>Projects done</span>
+            </a>
+
+            <a href="#skills">
+              <b data-count="8">8+</b>
+              <span>Skills acquired</span>
+            </a>
+
           </div>
 
-          <a href="./images/Chukwuamaka%20Nwachukwu_CV_Resume.pdf" download="Chukwuamaka_Nwachukwu_CV.pdf" class="btn btn-ghost" data-magnet><i class="fas fa-download"></i> Download CV</a>
+          <a
+            href="./images/Chukwuamaka%20Nwachukwu_CV_Resume.pdf"
+            download="Chukwuamaka_Nwachukwu_CV.pdf"
+            class="btn btn-ghost"
+            data-magnet
+          >
+            <i class="fas fa-download"></i>
+            Download CV
+          </a>
+
         </div>
+
       </div>
+
     </section>
 
-    <!-- PROJECTS -->
+    <!-- =========================================
+         FEATURED PROJECTS
+    ========================================== -->
+
     <section id="projects" class="section projects">
+
       <div class="wrap">
+
         <div class="sec-head">
+
           <h2 data-split>Featured projects</h2>
-          <p data-reveal="up" style="--d:.15s">A showcase of my technical and artistic work. Drag, scroll or use the arrow keys to move along the arc.</p>
+
+          <p data-reveal="up" style="--d:.15s">
+            A showcase of my technical and artistic work.
+            Drag, scroll or use the arrow keys to move along the arc.
+          </p>
+
         </div>
+
         <div class="proj-bar" data-reveal="up" style="--d:.1s">
-          <div class="filters" id="filters" role="tablist" aria-label="Filter projects">
+
+          <div
+            class="filters"
+            id="filters"
+            role="tablist"
+            aria-label="Filter projects"
+          >
+
             <i class="f-ind" aria-hidden="true"></i>
-            <button type="button" role="tab" class="on" data-filter="all" aria-selected="true">All</button>
-            <button type="button" role="tab" data-filter="apps" aria-selected="false">Applications</button>
-            <button type="button" role="tab" data-filter="electronics" aria-selected="false">Electronics</button>
-            <button type="button" role="tab" data-filter="art" aria-selected="false">Art</button>
+
+            <button
+              type="button"
+              role="tab"
+              class="on"
+              data-filter="all"
+              aria-selected="true"
+            >
+              All
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              data-filter="apps"
+              aria-selected="false"
+            >
+              Applications
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              data-filter="electronics"
+              aria-selected="false"
+            >
+              Electronics
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              data-filter="art"
+              aria-selected="false"
+            >
+              Art
+            </button>
+
           </div>
+
         </div>
+
       </div>
 
-      <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Projects" tabindex="0">
+      <!-- 3D PROJECT CAROUSEL -->
+
+      <div
+        class="stage"
+        id="stage"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Projects"
+        tabindex="0"
+      >
+
         <span class="arc" aria-hidden="true"></span>
         <span class="floor" aria-hidden="true"></span>
+
       </div>
 
       <div class="wrap">
+
         <div class="console" id="console">
+
           <div class="detail" id="detail">
+
             <span class="kind" id="d-kind"></span>
+
             <h3 id="d-title"></h3>
+
             <p id="d-desc"></p>
+
             <ul class="tags" id="d-tags"></ul>
+
           </div>
+
           <div class="controls">
+
             <div class="btns">
-              <button class="btn btn-primary" id="d-open" type="button" data-magnet><i class="fas fa-expand"></i> Open preview</button>
-              <a class="btn btn-ghost" id="d-link" href="#" target="_blank" rel="noopener" hidden data-magnet><i class="fas fa-arrow-up-right-from-square"></i> Visit live site</a>
+
+              <button
+                class="btn btn-primary"
+                id="d-open"
+                type="button"
+                data-magnet
+              >
+                <i class="fas fa-expand"></i>
+                Open preview
+              </button>
+
+              <a
+                class="btn btn-ghost"
+                id="d-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+                data-magnet
+              >
+                <i class="fas fa-arrow-up-right-from-square"></i>
+                Visit live site
+              </a>
+
             </div>
+
             <div class="pager">
-              <button class="round" id="prev" type="button" aria-label="Previous project"><i class="fas fa-arrow-left"></i></button>
+
+              <button
+                class="round"
+                id="prev"
+                type="button"
+                aria-label="Previous project"
+              >
+                <i class="fas fa-arrow-left"></i>
+              </button>
+
               <span class="pcount" id="pcount" aria-live="polite"></span>
-              <button class="round" id="next" type="button" aria-label="Next project"><i class="fas fa-arrow-right"></i></button>
+
+              <button
+                class="round"
+                id="next"
+                type="button"
+                aria-label="Next project"
+              >
+                <i class="fas fa-arrow-right"></i>
+              </button>
+
             </div>
+
           </div>
+
         </div>
+
         <div class="ticks" id="ticks" aria-label="Jump to project"></div>
-        <noscript><p class="muted">Please enable JavaScript to browse the projects.</p></noscript>
+
+        <noscript>
+          <p class="muted">
+            Please enable JavaScript to browse the projects.
+          </p>
+        </noscript>
+
       </div>
+
     </section>
 
-    <!-- SKILLS -->
+    <!-- =========================================
+         ANIMATED SKILLS ORBIT
+    ========================================== -->
+
     <section id="skills" class="section">
+
       <div class="wrap">
+
         <div class="sec-head">
+
           <h2 data-split>Skills set</h2>
-          <p data-reveal="up" style="--d:.15s">A comprehensive overview of my technical stack. Hover to pause the orbit.</p>
+
+          <p data-reveal="up" style="--d:.15s">
+            A comprehensive overview of my technical stack.
+            Hover to pause the orbit.
+          </p>
+
         </div>
 
         <div class="orbit-wrap" id="orbit-wrap" data-reveal="scale">
+
           <div class="orbit" id="orbit">
-            <div class="core"><span>My<br>stack</span></div>
+
+            <div class="core">
+              <span>My<br>stack</span>
+            </div>
+
+            <!-- INNER ORBIT: PROGRAMMING LANGUAGES -->
+
             <div class="ring r1" style="--s:240px;--t:46s">
+
               <ul>
-                <li style="--ang:0deg"><span class="ic"><img src="https://img.icons8.com/color/144/javascript.png" alt="" decoding="async"><b>JavaScript</b></span></li>
-                <li style="--ang:90deg"><span class="ic"><img src="https://img.icons8.com/color/144/java-coffee-cup-logo.png" alt="" decoding="async"><b>Java</b></span></li>
-                <li style="--ang:180deg"><span class="ic"><img src="./images/python_logo.png" alt="" decoding="async"><b>Python</b></span></li>
-                <li style="--ang:270deg"><span class="ic"><img src="https://img.icons8.com/color/144/c-plus-plus-logo.png" alt="" decoding="async"><b>C++</b></span></li>
+
+                <li style="--ang:0deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/javascript.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>JavaScript</b>
+                  </span>
+                </li>
+
+                <li style="--ang:90deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/java-coffee-cup-logo.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>Java</b>
+                  </span>
+                </li>
+
+                <li style="--ang:180deg">
+                  <span class="ic">
+                    <img
+                      src="./images/python_logo.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>Python</b>
+                  </span>
+                </li>
+
+                <li style="--ang:270deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/c-plus-plus-logo.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>C++</b>
+                  </span>
+                </li>
+
               </ul>
+
             </div>
+
+            <!-- MIDDLE ORBIT: WEB TECHNOLOGIES -->
+
             <div class="ring r2" style="--s:400px;--t:70s;--dir:reverse">
+
               <ul>
-                <li style="--ang:0deg"><span class="ic"><img src="https://img.icons8.com/color/144/html-5--v1.png" alt="" decoding="async"><b>HTML5</b></span></li>
-                <li style="--ang:30deg"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sass/sass-original.svg" alt="Sass logo" decoding="async"><b>SCSS/Sass</b></span></li>
-                <li style="--ang:60deg"><span class="ic"><img src="https://img.icons8.com/color/144/css3.png" alt="" decoding="async"><b>CSS3</b></span></li>
-                <li style="--ang:120deg"><span class="ic"><img src="https://img.icons8.com/color/144/react-native.png" alt="" decoding="async"><b>ReactJS/React Native</b></span></li>
-                <li style="--ang:180deg"><span class="ic"><img src="https://img.icons8.com/color/144/mysql-logo.png" alt="" decoding="async"><b>MySQL</b></span></li>
-                <li style="--ang:240deg"><span class="ic"><img src="https://img.icons8.com/color/144/mongodb.png" alt="" decoding="async"><b>MongoDB</b></span></li>
-                <li style="--ang:300deg"><span class="ic"><img src="https://img.icons8.com/color/144/firebase.png" alt="" decoding="async"><b>Firebase</b></span></li>
+
+                <li style="--ang:0deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/html-5--v1.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>HTML5</b>
+                  </span>
+                </li>
+
+                <!-- SASS / SCSS LOGO -->
+
+                <li style="--ang:45deg">
+                  <span class="ic ic-sass">
+                    <img
+                      src="./images/sass.svg"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>SCSS / Sass</b>
+                  </span>
+                </li>
+
+                <li style="--ang:90deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/css3.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>CSS3</b>
+                  </span>
+                </li>
+
+                <li style="--ang:135deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/react-native.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>ReactJS / React Native</b>
+                  </span>
+                </li>
+
+                <li style="--ang:180deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/mysql-logo.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>MySQL</b>
+                  </span>
+                </li>
+
+                <li style="--ang:225deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/mongodb.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>MongoDB</b>
+                  </span>
+                </li>
+
+                <li style="--ang:270deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/color/144/firebase.png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>Firebase</b>
+                  </span>
+                </li>
+
+                <li style="--ang:315deg">
+                  <span class="ic">
+                    <img
+                      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>Git</b>
+                  </span>
+                </li>
+
               </ul>
+
             </div>
+
+            <!-- OUTER ORBIT: HARDWARE & TOOLS -->
+
             <div class="ring r3" style="--s:560px;--t:96s">
+
               <ul>
-                <li style="--ang:40deg"><span class="ic"><img src="https://img.icons8.com/?size=96&id=Of4lZV2lwBQI&format=png" alt="" decoding="async"><b>Arduino</b></span></li>
+
+                <li style="--ang:40deg">
+                  <span class="ic">
+                    <img
+                      src="https://img.icons8.com/?size=96&amp;id=Of4lZV2lwBQI&amp;format=png"
+                      alt=""
+                      decoding="async"
+                    >
+                    <b>Arduino</b>
+                  </span>
+                </li>
+
               </ul>
+
             </div>
+
           </div>
+
         </div>
+
+        <!-- SKILLS LEGEND -->
 
         <dl class="legend" data-reveal="up">
-          <div><dt>Languages</dt><dd>JavaScript, Java12, Python, Artificial Intelligence with Python, C++</dd></div>
-          <div><dt>Front end</dt><dd>HTML5, CSS3, SCSS, ReactJS, React Native</dd></div>
-          <div><dt>Data and back end</dt><dd>MySQL, MongoDB, Firebase, Git</dd></div>
-          <div><dt>Hardware</dt><dd>Arduino</dd></div>
+
+          <div>
+            <dt>Languages</dt>
+            <dd>JavaScript, Java, Python, C++</dd>
+          </div>
+
+          <div>
+            <dt>Front end</dt>
+            <dd>HTML5, CSS3, SCSS/Sass, ReactJS, React Native</dd>
+          </div>
+
+          <div>
+            <dt>Data and back end</dt>
+            <dd>MySQL, MongoDB, Firebase</dd>
+          </div>
+
+          <div>
+            <dt>Development tools</dt>
+            <dd>Git, GitHub</dd>
+          </div>
+
+          <div>
+            <dt>Hardware</dt>
+            <dd>Arduino</dd>
+          </div>
+
         </dl>
+
       </div>
+
     </section>
 
-    <!-- CONTACT -->
-    <section id="contacts" class="section contact">
-      <div class="wrap">
-        <h2 class="mega" data-split>Ready to build something great?</h2>
-        <p class="send" data-reveal="up" style="--d:.2s">Send me a message.</p>
-        <a class="mail" href="mailto:chukwuamaka.nwachukwu@gmail.com" data-reveal="up" style="--d:.3s">
-          <span>chukwuamaka.nwachukwu@gmail.com</span><i class="fas fa-arrow-up-right"></i>
-        </a>
-        <div class="contact-row" data-reveal="up" style="--d:.4s">
-          <button class="btn btn-ghost" id="copy-email" type="button" data-magnet><i class="far fa-copy"></i> <span>Copy email</span></button>
-          <div class="socials">
-            <a href="mailto:chukwuamaka.nwachukwu@gmail.com" data-label="Email" aria-label="Email" data-magnet><i class="fas fa-envelope"></i></a>
-            <a href="https://ng.linkedin.com/in/chukwuamaka-nwachukwu-188137320" data-label="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener" data-magnet><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/chukwuamaka-nwachukwu" data-label="GitHub" aria-label="GitHub" target="_blank" rel="noopener" data-magnet><i class="fab fa-github"></i></a>
-            <a href="https://discord.com/users/1237442510310346822" data-label="Discord" aria-label="Discord" target="_blank" rel="noopener" data-magnet><i class="fab fa-discord"></i></a>
+    <!-- =========================================
+         CANLIGHT CODES SERVICES
+    ========================================== -->
+
+    <!-- =========================================
+     CANLIGHT CODES — SERVICES & PRICING
+========================================== -->
+
+<!-- =====================================================
+     CANLIGHT CODES — SERVICES & SOLUTIONS
+===================================================== -->
+
+<section id="services" class="section services">
+  <div class="wrap">
+
+    <div class="services-heading">
+      <span class="services-eyebrow">
+        <span class="services-dot"></span>
+        Services & Solutions
+      </span>
+
+      <h2>
+        What I <span class="services-gradient">Offer</span>
+      </h2>
+
+      <p>
+        From professional websites to complete digital systems,
+        I build reliable solutions tailored to your business.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- WEBSITE DEVELOPMENT -->
+      <article class="service-card">
+
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="15" rx="2"/>
+            <path d="M8 22h8M12 18v4"/>
+          </svg>
+        </div>
+
+        <h3>Website Development</h3>
+
+        <p class="service-description">
+          Professional, responsive websites for businesses,
+          personal brands and organisations.
+        </p>
+
+        <ul class="service-features">
+          <li>Business & portfolio websites</li>
+          <li>Landing pages</li>
+          <li>E-commerce websites</li>
+        </ul>
+
+        <div class="service-bottom">
+          <div class="service-price">
+            <span>Starting from</span>
+            <strong>₦80,000</strong>
+          </div>
+
+          <button class="service-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="website-prices"
+            aria-label="View website development prices">
+            <span>View pricing</span>
+            <span class="service-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="service-details" id="website-prices" hidden>
+          <div class="price-row">
+            <span>Landing page</span>
+            <strong>₦80k+</strong>
+          </div>
+          <div class="price-row">
+            <span>Portfolio website</span>
+            <strong>₦100k+</strong>
+          </div>
+          <div class="price-row">
+            <span>Business website</span>
+            <strong>₦150k+</strong>
+          </div>
+          <div class="price-row">
+            <span>E-commerce website</span>
+            <strong>₦350k+</strong>
           </div>
         </div>
-        <div class="doodle" id="doodle" data-reveal="up">
-          <div class="doodle-head">
-            <div><h3>Leave a doodle</h3><p>I draw for fun too. Sketch something, then save it.</p></div>
-            <div class="doodle-tools" role="toolbar" aria-label="Drawing tools">
-              <button type="button" class="sw on" data-c="#38a8ff" style="--c:#38a8ff" aria-label="Sky blue"></button>
-              <button type="button" class="sw" data-c="#67e8f9" style="--c:#67e8f9" aria-label="Ice"></button>
-              <button type="button" class="sw" data-c="#2f6bff" style="--c:#2f6bff" aria-label="Azure"></button>
-              <button type="button" class="sw" data-c="#ffffff" style="--c:#ffffff" aria-label="White"></button>
-              <input id="brush" type="range" min="2" max="18" value="5" aria-label="Brush size">
-              <button type="button" class="round sm" id="d-undo" aria-label="Undo"><i class="fas fa-rotate-left"></i></button>
-              <button type="button" class="round sm" id="d-clear" aria-label="Clear"><i class="fas fa-trash-can"></i></button>
-              <button type="button" class="btn btn-primary btn-sm" id="d-save"><i class="fas fa-download"></i> Save</button>
-            </div>
-          </div>
-          <div class="pad-wrap"><canvas id="pad" aria-label="Drawing pad"></canvas><span class="pad-hint" id="pad-hint">Draw here</span></div>
+
+      </article>
+
+      <!-- WEB APPLICATIONS -->
+      <article class="service-card">
+
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="18" rx="2"/>
+            <path d="M2 9h20M6 6h.01M9 6h.01"/>
+            <path d="m9 13-3 2 3 2m6-4 3 2-3 2"/>
+          </svg>
         </div>
+
+        <h3>Web Applications</h3>
+
+        <p class="service-description">
+          Interactive web applications that simplify operations
+          and solve real business problems.
+        </p>
+
+        <ul class="service-features">
+          <li>Business dashboards</li>
+          <li>Management systems</li>
+          <li>Booking & sales platforms</li>
+        </ul>
+
+        <div class="service-bottom">
+          <div class="service-price">
+            <span>Starting from</span>
+            <strong>₦350,000</strong>
+          </div>
+
+          <button class="service-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="webapp-prices"
+            aria-label="View web application prices">
+            <span>View pricing</span>
+            <span class="service-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="service-details" id="webapp-prices" hidden>
+          <div class="price-row">
+            <span>Simple web application</span>
+            <strong>₦350k+</strong>
+          </div>
+          <div class="price-row">
+            <span>Admin dashboard</span>
+            <strong>₦300k+</strong>
+          </div>
+          <div class="price-row">
+            <span>Booking system</span>
+            <strong>₦450k+</strong>
+          </div>
+          <div class="price-row">
+            <span>Business management system</span>
+            <strong>₦500k+</strong>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- MOBILE APPLICATIONS -->
+      <article class="service-card">
+
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="3"/>
+            <path d="M10 5h4M11 19h2"/>
+          </svg>
+        </div>
+
+        <h3>Mobile Applications</h3>
+
+        <p class="service-description">
+          Cross-platform mobile applications built with
+          React Native and Expo for Android and iOS.
+        </p>
+
+        <ul class="service-features">
+          <li>Android & iOS applications</li>
+          <li>Authentication & databases</li>
+          <li>API integration</li>
+        </ul>
+
+        <div class="service-bottom">
+          <div class="service-price">
+            <span>Starting from</span>
+            <strong>₦500,000</strong>
+          </div>
+
+          <button class="service-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-prices"
+            aria-label="View mobile application prices">
+            <span>View pricing</span>
+            <span class="service-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="service-details" id="mobile-prices" hidden>
+          <div class="price-row">
+            <span>Basic mobile app</span>
+            <strong>₦500k+</strong>
+          </div>
+          <div class="price-row">
+            <span>Business mobile app</span>
+            <strong>₦750k+</strong>
+          </div>
+          <div class="price-row">
+            <span>E-commerce app</span>
+            <strong>₦1m+</strong>
+          </div>
+          <div class="price-row">
+            <span>Advanced mobile platform</span>
+            <strong>Custom quote</strong>
+          </div>
+        </div>
+
+      </article>
+
+      <!-- FULL-STACK DEVELOPMENT -->
+      <article class="service-card">
+
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 2 10 5-10 5L2 7l10-5Z"/>
+            <path d="m2 12 10 5 10-5"/>
+            <path d="m2 17 10 5 10-5"/>
+          </svg>
+        </div>
+
+        <h3>Full-Stack Development</h3>
+
+        <p class="service-description">
+          Complete digital solutions, from frontend interfaces
+          to backend databases and live deployment.
+        </p>
+
+        <ul class="service-features">
+          <li>Frontend & backend development</li>
+          <li>Database & API integration</li>
+          <li>GitHub, hosting & deployment</li>
+        </ul>
+
+        <div class="service-bottom">
+          <div class="service-price">
+            <span>Starting from</span>
+            <strong>₦600,000</strong>
+          </div>
+
+          <button class="service-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="fullstack-prices"
+            aria-label="View full-stack development prices">
+            <span>View pricing</span>
+            <span class="service-arrow">↗</span>
+          </button>
+        </div>
+
+        <div class="service-details" id="fullstack-prices" hidden>
+          <div class="price-row">
+            <span>Full-stack website</span>
+            <strong>₦600k+</strong>
+          </div>
+          <div class="price-row">
+            <span>Database integration</span>
+            <strong>Custom quote</strong>
+          </div>
+          <div class="price-row">
+            <span>Backend & API development</span>
+            <strong>Custom quote</strong>
+          </div>
+          <div class="price-row">
+            <span>Complete business platform</span>
+            <strong>Custom quote</strong>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+
+    <!-- PROJECT ENQUIRY -->
+    <div class="services-hire">
+
+      <div class="services-hire-copy">
+        <span class="services-hire-label">
+          Have a project in mind?
+        </span>
+
+        <h3>Let's build something great.</h3>
+
+        <p>
+          Tell me about your idea and let's turn it
+          into a functional digital solution.
+        </p>
       </div>
+
+      <a href="#contact" class="btn btn-primary">
+        Let's Talk
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </div>
+
+    <p class="services-note">
+      Prices are starting estimates in NGN. Final quotations
+      depend on project scope and features. Domain registration,
+      hosting subscriptions and third-party charges are separate.
+    </p>
+
+  </div>
+</section>
+
+    <!-- =========================================
+         CONTACT SECTION
+    ========================================== -->
+
+    <section id="contacts" class="section contact">
+
+      <div class="wrap">
+
+        <h2 class="mega" data-split>
+          Ready to build something great?
+        </h2>
+
+        <p class="send" data-reveal="up" style="--d:.2s">
+          Send me a message.
+        </p>
+
+        <a
+          class="mail"
+          href="mailto:chukwuamaka.nwachukwu@gmail.com"
+          data-reveal="up"
+          style="--d:.3s"
+        >
+          <span>chukwuamaka.nwachukwu@gmail.com</span>
+          <i class="fas fa-arrow-up-right"></i>
+        </a>
+
+        <div class="contact-row" data-reveal="up" style="--d:.4s">
+
+          <button
+            class="btn btn-ghost"
+            id="copy-email"
+            type="button"
+            data-magnet
+          >
+            <i class="far fa-copy"></i>
+            <span>Copy email</span>
+          </button>
+
+          <div class="socials">
+
+            <a
+              href="mailto:chukwuamaka.nwachukwu@gmail.com"
+              data-label="Email"
+              aria-label="Email"
+              data-magnet
+            >
+              <i class="fas fa-envelope"></i>
+            </a>
+
+            <a
+              href="https://ng.linkedin.com/in/chukwuamaka-nwachukwu-188137320"
+              data-label="LinkedIn"
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnet
+            >
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+
+            <a
+              href="https://github.com/chukwuamaka-nwachukwu"
+              data-label="GitHub"
+              aria-label="GitHub"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnet
+            >
+              <i class="fab fa-github"></i>
+            </a>
+
+            <a
+              href="https://discord.com/users/1237442510310346822"
+              data-label="Discord"
+              aria-label="Discord"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnet
+            >
+              <i class="fab fa-discord"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+        <!-- INTERACTIVE DOODLE WALL -->
+
+        <div class="doodle" id="doodle" data-reveal="up">
+
+          <div class="doodle-head">
+
+            <div>
+              <h3>Leave a doodle</h3>
+              <p>I draw for fun too. Sketch something, then save it.</p>
+            </div>
+
+            <div class="doodle-tools" role="toolbar" aria-label="Drawing tools">
+
+              <button
+                type="button"
+                class="sw on"
+                data-c="#38a8ff"
+                style="--c:#38a8ff"
+                aria-label="Sky blue"
+              ></button>
+
+              <button
+                type="button"
+                class="sw"
+                data-c="#67e8f9"
+                style="--c:#67e8f9"
+                aria-label="Ice"
+              ></button>
+
+              <button
+                type="button"
+                class="sw"
+                data-c="#2f6bff"
+                style="--c:#2f6bff"
+                aria-label="Azure"
+              ></button>
+
+              <button
+                type="button"
+                class="sw"
+                data-c="#ffffff"
+                style="--c:#ffffff"
+                aria-label="White"
+              ></button>
+
+              <input
+                id="brush"
+                type="range"
+                min="2"
+                max="18"
+                value="5"
+                aria-label="Brush size"
+              >
+
+              <button
+                class="round sm"
+                id="d-undo"
+                type="button"
+                aria-label="Undo"
+              >
+                <i class="fas fa-rotate-left"></i>
+              </button>
+
+              <button
+                class="round sm"
+                id="d-clear"
+                type="button"
+                aria-label="Clear"
+              >
+                <i class="fas fa-trash-can"></i>
+              </button>
+
+              <button
+                class="btn btn-primary btn-sm"
+                id="d-save"
+                type="button"
+              >
+                <i class="fas fa-download"></i>
+                Save
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="pad-wrap">
+
+            <canvas id="pad" aria-label="Drawing pad"></canvas>
+
+            <span class="pad-hint" id="pad-hint">
+              Draw here
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
     </section>
+
   </main>
 
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
   <footer class="footer">
+
     <p class="wordmark" aria-hidden="true">Chukwuamaka</p>
+
     <div class="wrap foot-in">
-      <p>© <span id="year">2026</span> Chukwuamaka Nwachukwu | Built with HTML, CSS, JavaScript &amp; Firebase</p>
-      <a href="#home" class="totop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
+
+      <p>
+        © <span id="year">2026</span> Chukwuamaka Nwachukwu
+        | CANLight Codes
+        | Built with HTML, CSS &amp; JavaScript
+      </p>
+
+      <a class="totop" href="#home" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+      </a>
+
     </div>
+
   </footer>
 
-  <!-- COMMAND PALETTE -->
-  <div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Quick search" aria-hidden="true">
+  <!-- =========================================
+       COMMAND PALETTE
+  ========================================== -->
+
+  <div
+    class="pal"
+    id="pal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Quick search"
+    aria-hidden="true"
+  >
+
     <div class="pal-box">
-      <div class="pal-in"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><input id="pal-q" type="text" placeholder="Jump to a section, project or action" autocomplete="off" spellcheck="false" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="pal-list"><kbd>Esc</kbd></div>
-      <ul class="pal-list" id="pal-list" role="listbox"></ul>
-      <p class="pal-foot"><span><b>↑↓</b> move</span><span><b>Enter</b> select</span><span><b>Ctrl K</b> toggle</span></p>
-    </div>
-  </div>
 
-  <!-- LIGHTBOX -->
-  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title" aria-hidden="true">
-    <div class="lb-panel">
-      <button class="round lb-close" id="lb-close" type="button" aria-label="Close"><i class="fas fa-xmark"></i></button>
-      <div class="lb-media" id="lb-media"></div>
-      <div class="lb-side">
-        <span class="kind" id="lb-kind"></span>
-        <h2 id="lb-title"></h2>
-        <p id="lb-desc"></p>
-        <ul class="tags" id="lb-tags"></ul>
-        <a class="btn btn-primary" id="lb-link" href="#" target="_blank" rel="noopener" hidden><i class="fas fa-arrow-up-right-from-square"></i> Visit live site</a>
-        <div class="lb-foot">
-          <span class="lb-count" id="lb-count"></span>
-          <div class="lb-nav">
-            <button class="round" id="lb-prev" type="button" aria-label="Previous project"><i class="fas fa-chevron-left"></i></button>
-            <button class="round" id="lb-next" type="button" aria-label="Next project"><i class="fas fa-chevron-right"></i></button>
-          </div>
-        </div>
+      <div class="pal-in">
+
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+
+        <input
+          id="pal-q"
+          type="text"
+          placeholder="Jump to a section, project or action"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="pal-list"
+        >
+
+        <kbd>Esc</kbd>
+
       </div>
+
+      <ul class="pal-list" id="pal-list" role="listbox"></ul>
+
+      <p class="pal-foot">
+        <span><b>↑↓</b> move</span>
+        <span><b>Enter</b> select</span>
+        <span><b>Ctrl K</b> toggle</span>
+      </p>
+
     </div>
+
   </div>
 
-  <script src="script.js" defer></script>
+  <!-- =========================================
+       PROJECT LIGHTBOX + CASE STUDY
+  ========================================== -->
+
+  <div
+    class="lb"
+    id="lb"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lb-title"
+    aria-hidden="true"
+  >
+
+    <div class="lb-panel">
+
+      <button
+        class="round lb-close"
+        id="lb-close"
+        type="button"
+        aria-label="Close project preview"
+      >
+        <i class="fas fa-xmark"></i>
+      </button>
+
+      <div class="lb-media" id="lb-media"></div>
+
+      <div class="lb-side">
+
+        <span class="kind" id="lb-kind"></span>
+
+        <h2 id="lb-title"></h2>
+
+        <p id="lb-desc"></p>
+
+        <ul class="tags" id="lb-tags"></ul>
+
+        <!-- INTERACTIVE PROJECT CASE STUDY -->
+
+        <div class="case-study" id="case-study" hidden>
+
+          <div class="case-study-block">
+
+            <h3>
+              <i class="fas fa-bullseye"></i>
+              Project overview
+            </h3>
+
+            <p id="case-overview"></p>
+
+          </div>
+
+          <div class="case-study-block">
+
+            <h3>
+              <i class="fas fa-lightbulb"></i>
+              The challenge
+            </h3>
+
+            <p id="case-challenge"></p>
+
+          </div>
+
+          <div class="case-study-block">
+
+            <h3>
+              <i class="fas fa-code"></i>
+              The solution
+            </h3>
+
+            <p id="case-solution"></p>
+
+          </div>
+
+          <div class="case-study-block">
+
+            <h3>
+              <i class="fas fa-list-check"></i>
+              Key features
+            </h3>
+
+            <ul id="case-features"></ul>
+
+          </div>
+
+          <div class="case-study-block">
+
+            <h3>
+              <i class="fas fa-user-gear"></i>
+              My contribution
+            </h3>
+
+            <p id="case-role"></p>
+
+          </div>
+
+        </div>
+
+        <a
+          class="btn btn-primary"
+          id="lb-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          <i class="fas fa-arrow-up-right-from-square"></i>
+          Visit live site
+        </a>
+
+        <div class="lb-foot">
+
+          <span class="lb-count" id="lb-count"></span>
+
+          <div class="lb-nav">
+
+            <button
+              class="round"
+              id="lb-prev"
+              type="button"
+              aria-label="Previous project"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <button
+              class="round"
+              id="lb-next"
+              type="button"
+              aria-label="Next project"
+            >
+              <i class="fas fa-chevron-right"></i>
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MAIN JAVASCRIPT -->
+  <script src="./script.js" defer></script>
+
 </body>
 </html>

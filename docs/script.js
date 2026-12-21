@@ -905,3 +905,175 @@
   $('#copy-email').addEventListener('click', copyEmail);
   $('#year').textContent = new Date().getFullYear();
 })();
+/* =====================================================
+   CANLIGHT CODES — INTERACTIVE SERVICES
+   Expandable Service Pricing
+   ===================================================== */
+
+(() => {
+  "use strict";
+
+  function initializeServices() {
+    const section = document.querySelector(
+      ".services-section"
+    );
+
+    if (!section) return;
+
+    const buttons = section.querySelectorAll(
+      ".service-toggle"
+    );
+
+    function closeService(button) {
+      const panelId = button.getAttribute(
+        "aria-controls"
+      );
+
+      const panel = document.getElementById(panelId);
+
+      const label = button.querySelector("span");
+
+      button.setAttribute("aria-expanded", "false");
+
+      if (panel) {
+        panel.hidden = true;
+      }
+
+      if (label) {
+        label.textContent = "Learn More";
+      }
+    }
+
+    function openService(button) {
+      const panelId = button.getAttribute(
+        "aria-controls"
+      );
+
+      const panel = document.getElementById(panelId);
+
+      const label = button.querySelector("span");
+
+      if (!panel) return;
+
+      button.setAttribute("aria-expanded", "true");
+
+      panel.hidden = false;
+
+      if (label) {
+        label.textContent = "Show Less";
+      }
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const isOpen =
+          button.getAttribute("aria-expanded") === "true";
+
+        // Close other open service cards.
+        buttons.forEach((otherButton) => {
+          if (otherButton !== button) {
+            closeService(otherButton);
+          }
+        });
+
+        if (isOpen) {
+          closeService(button);
+        } else {
+          openService(button);
+        }
+      });
+    });
+
+    // Allow users to close an expanded service
+    // using the Escape key.
+    section.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+
+      buttons.forEach((button) => {
+        if (
+          button.getAttribute("aria-expanded") === "true"
+        ) {
+          closeService(button);
+          button.focus();
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeServices
+    );
+  } else {
+    initializeServices();
+  }
+
+})();
+/* =====================================================
+   CANLIGHT CODES — SERVICE PRICING ACCORDION
+===================================================== */
+
+(() => {
+  "use strict";
+
+  function initServicePricing() {
+    const services = document.querySelector("#services");
+
+    if (!services) return;
+
+    const buttons = services.querySelectorAll(".service-toggle");
+
+    function closePricing(button) {
+      const panelId = button.getAttribute("aria-controls");
+      const panel = document.getElementById(panelId);
+
+      if (!panel) return;
+
+      button.setAttribute("aria-expanded", "false");
+      panel.hidden = true;
+
+      const label = button.querySelector("span:first-child");
+
+      if (label) {
+        label.textContent = "View pricing";
+      }
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const panelId = button.getAttribute("aria-controls");
+        const panel = document.getElementById(panelId);
+
+        if (!panel) return;
+
+        const isOpen =
+          button.getAttribute("aria-expanded") === "true";
+
+        // Close other service pricing panels.
+        buttons.forEach(closePricing);
+
+        if (isOpen) return;
+
+        // Open selected service.
+        button.setAttribute("aria-expanded", "true");
+        panel.hidden = false;
+
+        const label = button.querySelector("span:first-child");
+
+        if (label) {
+          label.textContent = "Hide pricing";
+        }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener(
+      "DOMContentLoaded",
+      initServicePricing
+    );
+  } else {
+    initServicePricing();
+  }
+})();

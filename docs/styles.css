@@ -534,3 +534,22 @@ html:not(.js) .rise { opacity: 1; transform: none; }
   object-position: center 25%;
   border-radius: 997px 997px 26px 26px;
 }
+/* Premium Sass orbit icon */
+.orbit .ic img[src*="sass.svg"] {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  filter: drop-shadow(
+    0 0 10px rgba(204, 102, 153, 0.55)
+  );
+  transition: transform 0.4s ease,
+              filter 0.4s ease;
+}
+
+.orbit .ic:hover img[src*="sass.svg"],
+.orbit .ic.tap img[src*="sass.svg"] {
+  transform: scale(1.15);
+  filter: drop-shadow(
+    0 0 18px rgba(204, 102, 153, 0.85)
+  );
+}
